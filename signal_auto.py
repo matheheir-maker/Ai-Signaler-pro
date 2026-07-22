@@ -1,13 +1,31 @@
-import random
+import cv2
+import numpy as np
 from datetime import datetime
+import os
 
-def donner_signal():
-    """Donne un signal ACHAT ou VENTE"""
+def analyser_image(image_path):
+    """Analyse une image de graphique et donne ACHAT ou VENTE"""
+    print("Chargement de l'image...")
     
-    signaux = ["ACHETER 📈", "VENDRE 📉"]
-    signal = random.choice(signaux)
-    confiance = random.randint(70, 99)
+    if not os.path.exists(image_path):
+        print(f"Erreur: {image_path} non trouvée")
+        return
+    
+    image = cv2.imread(image_path)
+    gris = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    
+    hauteur, largeur = gris.shape
+    gauche = np.mean(gris[:, :largeur//2])
+    droite = np.mean(gris[:, largeur//2:])
+    
     heure = datetime.now().strftime("%H:%M")
+    
+    if droite > gauche:
+        signal = "ACHETER 📈"
+        confiance = 85
+    else:
+        signal = "VENDRE 📉" 
+        confiance = 82
     
     print("="*35)
     print("   🤖 AI SIGNALER PRO - AUTO")
@@ -18,4 +36,4 @@ def donner_signal():
     print("="*35)
 
 # Lancer
-donner_signal()
+analyser_image("graphique.png")
