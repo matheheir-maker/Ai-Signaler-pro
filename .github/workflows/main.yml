@@ -1,0 +1,22 @@
+name: signal-auto
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run-signal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+      
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      
+      - name: Installer les librairies
+        run: pip install opencv-python numpy
+      
+      - name: Lancer le bot
+        run: python signal_auto.py
