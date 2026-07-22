@@ -2,7 +2,10 @@ import cv2
 import numpy as np
 from datetime import datetime
 import os
-
+# Trouve automatiquement la dernière image du repo
+fichiers = [f for f in os.listdir('.') if f.endswith('.jpg') or f.endswith('.png')]
+IMAGE_PATH = max(fichiers, key=os.path.getctime) 
+print(f"Image détectée: {IMAGE_PATH}")
 def analyser_image(image_path):
     """Analyse une image de graphique et donne ACHAT ou VENTE"""
     print("Chargement de l'image...")
