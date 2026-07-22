@@ -2,12 +2,14 @@ import cv2
 import numpy as np
 from datetime import datetime
 import os
+import time
+
 # Trouve automatiquement la dernière image du repo
 fichiers = [f for f in os.listdir('.') if f.endswith('.jpg') or f.endswith('.png')]
 IMAGE_PATH = max(fichiers, key=os.path.getctime) 
 print(f"Image détectée: {IMAGE_PATH}")
+
 def analyser_image(image_path):
-    """Analyse une image de graphique et donne ACHAT ou VENTE"""
     print("Chargement de l'image...")
     
     if not os.path.exists(image_path):
@@ -21,22 +23,29 @@ def analyser_image(image_path):
     gauche = np.mean(gris[:, :largeur//2])
     droite = np.mean(gris[:, largeur//2:])
     
-    heure = datetime.now().strftime("%H:%M")
+    heure = datetime.now().strftime("%H:%M:%S")
+    difference = droite - gauche
     
-    if droite > gauche:
-        signal = "ACHETER 📈"
-        confiance = 85
+    if difference > 5:
+        signal = "🔥 ACHETER 🔥"
+        direction = "⬆️ HAUSSE"
+    elif difference < -5:
+        signal = "💥 VENDRE 💥"
+        direction = "⬇️ BAISSE"
     else:
-        signal = "VENDRE 📉" 
-        confiance = 82
+        signal = "⏸️ ATTENDRE"
+        direction = "↔️ RANGE"
     
-    print("="*35)
-    print("   🤖 AI SIGNALER PRO - AUTO")
-    print("="*35)
-    print(f" Heure: {heure}")
-    print(f" Signal: {signal}")
-    print(f" Confiance: {confiance}%")
-    print("="*35)
+    print(f"\n{'='*40}")
+    print(f"    SIGNAL POCKET OPTION - {heure}")
+    print(f"{'='*40}")
+    print(f"ANALYSE: {direction}")
+    print(f"")
+    print(f"RECOMMANDATION: {signal}")
+    print(f"")
+    print(f"ENTREE POUR :")
+    print(f"  3s 5s 15s 30s 1min 5min")
+    print(f"{'='*40}")
+    print(f"Note: Prends le trade juste après le signal")
 
-# Lancer
-analyser_image("graphique.png")
+analyser_image(IMAGE_PATH)
